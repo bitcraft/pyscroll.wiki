@@ -59,17 +59,7 @@ class QuestGame(object):
     def run(self):
         """ Run the game loop
         """
-```
 
-The QuestGame class will be the "main" part of your program.  It will run everything.
-
-
-Extending QuestGame
-===================
-
-If you were to run the program, nothing would happen now.  Add this code so that python will start the program.
-
-```python
 # simple wrapper to keep the screen resizeable
 def init_screen(width, height):
     global temp_surface
@@ -90,6 +80,9 @@ if __name__ == "__main__":
         pygame.quit()
         raise
 ```
+
+The QuestGame class will be the "main" part of your program.  It will run everything.
+
 
 Setting up the QuestGame
 ========================
