@@ -83,6 +83,55 @@ if __name__ == "__main__":
 
 The QuestGame class will be the "main" part of your program.  It will run everything.
 
+Setting up the Hero
+===================
+Our Hero
+The Hero has three collision rects: two for the whole sprite "rect" and 
+"old_rect", and another to check collisions with walls, called "feet".
+The position list is used because pygame rects are inaccurate for
+positioning sprites; because the values they get are 'rounded down'
+as integers, the sprite would move faster moving left or up.
+Feet is 1/2 as wide as the normal rect, and 8 pixels tall.  This size
+allows the top of the sprite to overlap walls.  The 'feet' rect is used for
+collisions, while the 'rect' rect is used for drawing.
+There is also an old_rect that is used to reposition the sprite if it
+collides with level walls.
+
+```
+class Hero(pygame.sprite.Sprite)
+    def __init__(self):
+        pygame.sprite.Sprite.__init__(self)
+        self.image = load_image('hero.png').convert_alpha()
+        self.velocity = [0, 0]
+        self._position = [0, 0]
+        self._old_position = self.position
+        self.rect = self.image.get_rect()
+        self.feet = pygame.Rect(0, 0, self.rect.width * .5, 8)
+
+    def position(self):
+        return list(self._position)
+
+    def position(self, value):
+        self._position = list(value)
+
+    def update(self, dt):
+        self._old_position = self._position[:]
+        self._position[0] += self.velocity[0] * dt
+        self._position[1] += self.velocity[1] * dt
+        self.rect.topleft = self._position
+        self.feet.midbottom = self.rect.midbottom
+
+    def move_back(self, dt):
+        """ If called after an update, the sprite can move back to give the
+            illusion of the sprite not moving.
+        """
+        self._position = self._old_position
+        self.rect.topleft = self._position
+        self.feet.midbottom = self.rect.midbottom
+
+
+```
+
 
 Setting up the QuestGame
 ========================
@@ -92,7 +141,7 @@ The input_handling section is going to change a lot during the tutorial.  I am l
 
 ```python
 class Hero(pygame.sprite.Sprite):
-    """ Our Hero
+    """ Hero class above.
     """"
 
 class QuestGame(object):
@@ -149,6 +198,7 @@ class QuestGame(object):
             elif event.type == KEYDOWN:
                 if event.key == K_ESCAPE:
                     self.running = False
+                    pygame.exit()
                     break
 
             # this will be handled if the window is resized
@@ -188,6 +238,7 @@ class QuestGame(object):
 
         except KeyboardInterrupt:
             self.running = False
+            pygame.exit()
 ```
 
 Scrolling
@@ -198,6 +249,9 @@ If you run the code now, you should be able to watch the hero move around.  But 
 Pyscroll includes a PyscrollGroup object which you absolutely should use if you want to handle pygame sprites.
 
 
-Adding Scrolling
-================
+Changing Map
+============
+
+Changing the map is vital to any large game. It allows multiple levels/rooms and slows down loading times, and nobody likes waiting.To change maps we must create a new renderer(camera), then add our sprites.
+
 
