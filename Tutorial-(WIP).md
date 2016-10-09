@@ -97,11 +97,12 @@ collisions, while the 'rect' rect is used for drawing.
 There is also an old_rect that is used to reposition the sprite if it
 collides with level walls.
 
-```
+```python
 class Hero(pygame.sprite.Sprite)
     def __init__(self):
         pygame.sprite.Sprite.__init__(self)
         self.image = load_image('hero.png').convert_alpha()
+        # .convert_alpha allows for transparency around you character
         self.velocity = [0, 0]
         self._position = [0, 0]
         self._old_position = self.position
@@ -136,8 +137,7 @@ class Hero(pygame.sprite.Sprite)
 Setting up the QuestGame
 ========================
 
-### Input
-The input_handling section is going to change a lot during the tutorial.  I am laying out the tutorial by "scaffolding" the structure.  I believe that scaffolding is a great way to learn because you can see why bad solutions are bad and why good solutions are good.
+The input_handling section is going to change a lot during the tutorial.  I am laying out the tutorial by "scaffolding" the structure.  I believe that scaffolding is a great way to learn because you can see why bad solutions are bad and why good solutions are good. Input_handling turns the game from a rather complicated image viewer into an actual game. 
 
 ```python
 class Hero(pygame.sprite.Sprite):
@@ -201,6 +201,10 @@ class QuestGame(object):
                     pygame.exit()
                     break
 
+        """ You might want to add in debug keys here, like print(self.hero.position), etc.
+            A list of all PyGame keybindings can be found at http://www.pygame.org/docs/ref/key.html 
+        """
+
             # this will be handled if the window is resized
             elif event.type == VIDEORESIZE:
                 init_screen(event.w, event.h)
@@ -252,6 +256,36 @@ Pyscroll includes a PyscrollGroup object which you absolutely should use if you 
 Changing Map
 ============
 
-Changing the map is vital to any large game. It allows multiple levels/rooms and slows down loading times, and nobody likes waiting.To change maps we must create a new renderer(camera), then add our sprites.
+I use the get_map function just out of ease of use. You can find it below.
+```python
+def get_map(filename):
+    return os.path.join(RESOURCES_DIR, filename)
+```
+
+Changing the map is vital to any large game. It allows multiple levels/rooms and slows down loading times, and nobody likes waiting.To change maps we must first create a new renderer(camera), on the new map. Then, we must
+put all of the collision objects(from the map) into a list. To finish, we need to put all our sprites onto our new renderer.
+
+```python
+def map_change(self, map):
+            mapfile = get_map(map)
+            tmx_data = load_pygame(mapfile)
+            print(tmx_data)
+            map_data = pyscroll.data.TiledMapData(tmx_data)
+            self.walls = list()
+            for object in tmx_data.objects:
+                self.walls.append(pygame.Rect(
+                    object.x, object.y,
+                    object.width, object.height))
+
+
+            self.map_layer = pyscroll.BufferedRenderer(map_data, screen.get_size())
+            self.map_layer.zoom = 2
+            self.group = PyscrollGroup(map_layer=self.map_layer, default_layer=4)
+
+            self.hero = Hero('Tiles/character/character_still.png')
+            self.hero.position = self.map_layer.map_rect.center
+```
+Now, what _you_ must do is link this into your main loop somehow. I'll leave it up to you to work out.  
+
 
 
