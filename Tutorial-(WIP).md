@@ -287,5 +287,35 @@ def map_change(self, map):
 ```
 Now, what _you_ must do is link this into your main loop somehow. I'll leave it up to you to work out.  
 
+Character Animation
+===================
+
+In this final section we will switch the character image periodically to make the sprite look like it is running/walking. Note you will need to use a spritesheet that has been separated into individual frames/images. William Edwards has written a good bash(Linux) script to do just this, goto http://pastebin.com/KWHnVEfd to download it. 
+
+```python
+    def animation(self, direction, number):
+        self.counter += 1
+        if self.direction1 == "still" and self.direction2 == "still":
+            if self.direction == "left":
+                self.hero = Hero('Tiles/character/walking_left/walking_left1.png')
+            if self.direction == "right":
+                self.hero = Hero('Tiles/character/walking_right/walking_right1.png')
+            if self.direction == "up":
+                self.hero = Hero('Tiles/character/walking_up/walking_up1.png')
+            if self.direction == "down":
+                self.hero = Hero('Tiles/character/walking_down/walking_down1.png')
+
+        else:
+            self.hero = Hero('Tiles/character/walking_' +direction +'/walking_' +direction +str(number) +'.png')
+
+                
+            self.group.remove(self)
+            self.group.add(self.hero)
+```
+
+Again, I will leave the linking to the main loop up to you. Have fun.
+
+If you (and I)have done everything correctly you should now have a fully working game. Should you have any problems go [here](https://github.com/Connor124/Gran-Theft-Crop-Toe) to see my game based upon this script.
+
 
 
