@@ -290,7 +290,7 @@ Now, what _you_ must do is link this into your main loop somehow. I'll leave it 
 Character Animation
 ===================
 
-In this final section we will switch the character image periodically to make the sprite look like it is running/walking. Note you will need to use a spritesheet that has been separated into individual frames/images. William Edwards has written a good bash(Linux) script to do just this, goto http://pastebin.com/KWHnVEfd to download it. 
+In this final section we will switch the character image periodically to make the sprite look like it is running/walking. Note you will need to use a spritesheet that has been separated into individual frames/images. William Edwards has written a good bash(Linux) script to do just this, goto http://pastebin.com/raw/KWHnVEfd to download it. 
 
 ```python
     def animation(self, direction, number):
