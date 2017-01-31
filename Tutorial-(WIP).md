@@ -169,7 +169,7 @@ class QuestGame(object):
                                                    (w / 2, h / 2),
                                                    clamp_camera=True)
 
-        self.group = PyscrollGroup(map_layer=self.map_layer)
+        self.group = pyscroll.PyscrollGroup(map_layer=self.map_layer)
         self.hero = Hero()
 
         # put the hero in the center of the map
