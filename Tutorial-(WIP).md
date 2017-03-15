@@ -88,8 +88,7 @@ The QuestGame class will be the "main" part of your program.  It will run everyt
 
 Setting up the Hero
 ===================
-Our Hero
-The Hero has three collision rects: two for the whole sprite "rect" and 
+Our Character, _The_ _Hero_, has three collision rects: two for the whole sprite "rect" and 
 "old_rect", and another to check collisions with walls, called "feet".
 The position list is used because pygame rects are inaccurate for
 positioning sprites; because the values they get are 'rounded down'
@@ -251,9 +250,9 @@ class QuestGame(object):
 Scrolling
 =========
 
-If you run the code now, you should be able to watch the hero move around.  But wait, its not scrolling!  Pyscroll has one simple method of scrolling a map.  Just call .center((x, y)) on your pyscroll object and it will move that (x, y) point to the center of your screen.
+If you run the code now, you should be able to watch the hero move around.  But wait, its not scrolling!  Pyscroll has a very simple method of scrolling a map.  Just call .center((x, y)) on your pyscroll object and it will move that (x, y) point to the center of your screen.
 
-Pyscroll includes a PyscrollGroup object which you absolutely should use if you want to handle pygame sprites.
+Pyscroll includes a PyscrollGroup object which you should absolutely use if you want to handle pygame sprites.
 
 
 Changing Map
@@ -265,7 +264,7 @@ def get_map(filename):
     return os.path.join(RESOURCES_DIR, filename)
 ```
 
-Changing the map is vital to any large game. It allows multiple levels/rooms and slows down loading times, and nobody likes waiting.To change maps we must first create a new renderer(camera), on the new map. Then, we must
+Changing the map is vital to any large game. It allows multiple levels/rooms and slows down loading times, because nobody likes waiting.To change maps we must first create a new renderer(camera), on the new map. Then, we must
 put all of the collision objects(from the map) into a list. To finish, we need to put all our sprites onto our new renderer.
 
 ```python
@@ -293,12 +292,14 @@ Now, what _you_ must do is link this into your main loop somehow. I'll leave it 
 Character Animation
 ===================
 
-In this final section we will switch the character image periodically to make the sprite look like it is running/walking. Note you will need to use a spritesheet that has been separated into individual frames/images. William Edwards has written a good bash(Linux) script to do just this, goto http://pastebin.com/raw/KWHnVEfd to download it. 
+In this final section we will switch the character image periodically to make the sprite look like it is running/walking. Note you will need to use a sprite sheet that has been separated into individual frames/images. William Edwards has written a good bash (Linux) script to do just this, go to http://pastebin.com/raw/KWHnVEfd to download it. 
+
+directionX and directionY should both equal "still" if no arrow keys are being pressed, then the character should not continue to be animated (just stand still).
 
 ```python
     def animation(self, direction, number):
         self.counter += 1
-        if self.direction1 == "still" and self.direction2 == "still":
+        if self.directionX == "still" and self.directionY == "still":
             if self.direction == "left":
                 self.hero = Hero('Tiles/character/walking_left/walking_left1.png')
             if self.direction == "right":
@@ -318,7 +319,7 @@ In this final section we will switch the character image periodically to make th
 
 Again, I will leave the linking to the main loop up to you. Have fun.
 
-If you (and I)have done everything correctly you should now have a fully working game. Should you have any problems go [here](https://github.com/Connor124/Gran-Theft-Crop-Toe) to see my game based upon this script.
+If you (and I) have done everything correctly you should now have a fully working game. Should you have any problems go [here](https://github.com/Connor124/Gran-Theft-Crop-Toe) to see my game based upon this script and feel free to leave make any corrections to this code if you find any.
 
 
 
