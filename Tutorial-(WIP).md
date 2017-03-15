@@ -171,7 +171,8 @@ class QuestGame(object):
                                                    (w / 2, h / 2),
                                                    clamp_camera=True)
 
-        self.group = pyscroll.PyscrollGroup(map_layer=self.map_layer)
+        self.group = pyscroll.PyscrollGroup(map_layer=self.map_layer) 
+# I use "from pyscroll.group import PyscrollGroup", if you do this don't use the pyscroll bit above.
         self.hero = Hero()
 
         # put the hero in the center of the map
@@ -283,7 +284,8 @@ def map_change(self, map):
             self.map_layer = pyscroll.BufferedRenderer(map_data, screen.get_size())
             self.map_layer.zoom = 2
             self.group = PyscrollGroup(map_layer=self.map_layer, default_layer=4)
-
+# Pydesigner (https://github.com/pydsigner) wanted to add "pyscroll" before the PyscrollGroup bit 
+# See my comment above for an alternative
             self.hero = Hero('Tiles/character/character_still.png')
             self.hero.position = self.map_layer.map_rect.center
 ```
