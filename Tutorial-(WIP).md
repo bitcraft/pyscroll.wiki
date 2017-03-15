@@ -217,14 +217,14 @@ class QuestGame(object):
         # but is much easier to use.
         pressed = pygame.key.get_pressed()
         if pressed[K_UP]:
-            self.hero.position[1] = -HERO_MOVE_SPEED
+            self.hero.velocity[1] = -HERO_MOVE_SPEED
         elif pressed[K_DOWN]:
-            self.hero.position[1] = HERO_MOVE_SPEED
+            self.hero.velocity[1] = HERO_MOVE_SPEED
 
         if pressed[K_LEFT]:
-            self.hero.position[0] = -HERO_MOVE_SPEED
+            self.hero.velocity[0] = -HERO_MOVE_SPEED
         elif pressed[K_RIGHT]:
-            self.hero.position[0] = HERO_MOVE_SPEED
+            self.hero.velocity[0] = HERO_MOVE_SPEED
 
     def run(self):
         """ Run the game loop
