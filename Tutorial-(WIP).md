@@ -9,8 +9,11 @@ Before You Start
 
 Before starting this tutorial, it would be helpful if you had a basic understanding of the python class mechanism and also a basic understanding of how pygame works.  If you already know this stuff, you can skip this links.
 
-https://docs.python.org/2/tutorial/classes.html
+Python 2._x_: https://docs.python.org/2/tutorial/classes.html
 
+Python 3._x_: https://docs.python.org/3/tutorial/classes.html
+
+PS: This tutorial was written with Python 3._x_ in mind, and so compatibility with Python 2._x_ has not been checked. Any feedback is welcome
 
 Pyscroll and PyTMX
 ==================
