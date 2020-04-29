@@ -16,7 +16,7 @@ Python 3._x_: https://docs.python.org/3/tutorial/classes.html
 PS: This tutorial was written with Python 3._x_ in mind, and so compatibility with Python 2._x_ has not been checked. Any feedback is welcome
 
 Pyscroll and PyTMX
-===============lol===
+==================
 
 These are two complimentary projects that are designed to take advantage of the excellent Tiled Map Editor.  PyTMX is a python project that will load TMX files and theoretically can be used by any python multimedia library.  At this time PyTMX has built-in support for pygame, but has also been used with pyglet and pysdl2.
 
