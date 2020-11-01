@@ -7,26 +7,29 @@ This wiki page is a work-in-progress.  Anybody is welcome to add to it!
 Before You Start
 ================
 
-Before starting this tutorial, it would be helpful if you had a basic understanding of the python class mechanism and also a basic understanding of how pygame works.  If you already know this stuff, you can skip this links.
+Before starting this tutorial, it would be helpful if you had a basic understanding of the [Python 3 class mechanism](https://docs.python.org/3/tutorial/classes.html) and also a basic understanding of how [pygame](https://www.pygame.org/) works.  If you don't know how those work yet, it's best you follow a basic tutorial on Python and *pygame* first.
 
-Python 2._x_: https://docs.python.org/2/tutorial/classes.html
+This tutorial was written with Python 3.6+ in mind, and so it is incompatible with Python 2.7 and earlier.
 
-Python 3._x_: https://docs.python.org/3/tutorial/classes.html
-
-PS: This tutorial was written with Python 3._x_ in mind, and so compatibility with Python 2._x_ has not been checked. Any feedback is welcome
+Full code of this tutorial can be found in the https://github.com/bitcraft/pyscroll/tree/master/apps/tutorial directory of this repository.
 
 Pyscroll and PyTMX
 ==================
 
-These are two complimentary projects that are designed to take advantage of the excellent Tiled Map Editor.  PyTMX is a python project that will load TMX files and theoretically can be used by any python multimedia library.  At this time PyTMX has built-in support for pygame, but has also been used with pyglet and pysdl2.
+These are two complimentary projects that are designed to take advantage of the excellent Tiled Map Editor.  PyTMX is a Python project that will load TMX files and theoretically can be used by any Python multimedia library.  It has built-in support for *pygame*, but has also been used with *pyglet* and *pysdl2*.
 
-Pyscroll uses PyTMX to read TMX map data and then exposes a simple mechanism for pygame.  It just renders maps and provides smooth scrolling.  It doesn't include anything else, by design.
+Pyscroll uses PyTMX to read TMX map data and then exposes a simple mechanism for *pygame*.  It just renders maps and provides smooth scrolling.  It doesn't include anything else, by design.
 
 
 Style
 =====
 
-During this tutorial I will closely follow the PEP8 style guidelines.  If you are not familiar with them, you can find digest versions of it online.  If you are using Windows and the IDLE editor, I can strongly suggest that you find a modern IDE and will correctly handle python whitespace.  PyCharm has a no-cost, community edition that will work well.
+This tutorial follows the [PEP 8](https://www.python.org/dev/peps/pep-0008/) coding style guidelines.  A good way to automate formatting is to use a tool like [Black](https://black.readthedocs.io/).
+
+A code editor that highlights Python syntax and provides help with formatting is recommended.  Some good cross-platform options are:
+* Visual Studio Code if you want an editor for all programming languages;
+* PyCharm if you want an IDE with first-class Python support; or
+* [Mu](https://codewith.mu/) if you are a newbie to Python programming.
 
 
 Getting Started with Pyscroll and PyGame
@@ -35,7 +38,7 @@ Getting Started with Pyscroll and PyGame
 Let's get started with a simple game loop.
 
 ```python
-class QuestGame(object):
+class QuestGame:
     """ This class is a basic game.
 
     This class will load data, create a pyscroll group, a hero object.
@@ -70,7 +73,8 @@ def init_screen(width, height):
     temp_surface = pygame.Surface((width / 2, height / 2)).convert()
     return screen
 
-if __name__ == "__main__":
+
+def main() -> None:
     pygame.init()
     pygame.font.init()
     screen = init_screen(800, 600)
@@ -79,9 +83,14 @@ if __name__ == "__main__":
     try:
         game = QuestGame()
         game.run()
-    except:
+    except KeyboardInterrupt:
+        pass
+    finally:
         pygame.quit()
-        raise
+
+
+if name == "__main__":
+    main()
 ```
 
 The QuestGame class will be the "main" part of your program.  It will run everything.
@@ -100,7 +109,7 @@ There is also an old_rect that is used to reposition the sprite if it
 collides with level walls.
 
 ```python
-class Hero(pygame.sprite.Sprite)
+class Hero(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self)
         self.image = load_image('hero.png').convert_alpha()
@@ -131,8 +140,6 @@ class Hero(pygame.sprite.Sprite)
         self._position = self._old_position
         self.rect.topleft = self._position
         self.feet.midbottom = self.rect.midbottom
-
-
 ```
 
 
@@ -321,7 +328,7 @@ directionX and directionY should both equal "still" if no arrow keys are being p
 
 Again, I will leave the linking to the main loop up to you. Have fun.
 
-If you (and I) have done everything correctly you should now have a fully working game. Should you have any problems go [here](https://github.com/Connor124/Gran-Theft-Crop-Toe) to see my game based upon this script and feel free to leave make any corrections to this code if you find any.
+If you (and I) have done everything correctly you should now have a fully working game.
 
 
 
