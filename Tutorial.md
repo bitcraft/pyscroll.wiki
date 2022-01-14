@@ -7,7 +7,7 @@ This wiki page is a work-in-progress.  Anybody is welcome to add to it!
 Before You Start
 ================
 
-Before starting this tutorial, it would be helpful if you had a basic understanding of the [Python 3 class mechanism](https://docs.python.org/3/tutorial/classes.html) and also a basic understanding of how [pygame](https://www.pygame.org/) works.  If you don't know how those work yet, it's best you follow a basic tutorial on Python and *pygame* first.
+Before starting this tutorial, it would be helpful if you had a basic understanding of [Python 3 Object Oriented Programming](https://docs.python.org/3/tutorial/classes.html) and a basic understanding of how [pygame](https://www.pygame.org/) works.  If you don't know how those work yet, it's best you follow a basic tutorial on Python and *pygame* first.
 
 This tutorial was written with Python 3.6+ in mind, and so it is incompatible with Python 2.7 and earlier.
 
